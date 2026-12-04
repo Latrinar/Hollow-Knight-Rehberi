@@ -1,0 +1,367 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap');
+
+/* ===== 1. GENEL AYARLAR ===== */
+/* :root içindeki değişkenler: rengi tek yerden değiştirirsin, her yer güncellenir */
+:root {
+  --arka: #000000;
+  --kart: #2c313c;
+  --vurgu: #9fb4d9;   /* soluk mavi-beyaz (Hollow Knight tonu) */
+  --yazi: #dfe4ef;
+  --soluk: #8a93a8;
+  --cizgi: #2a3148;
+}
+
+* { box-sizing: border-box; }  /* kutu boyutu hesabını kolaylaştırır */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--arka);   /* düz arka plan */
+  position: relative;        /* yan resimlerin (absolute) referans noktası */
+  color: var(--yazi);
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-weight: normal;
+  letter-spacing: 2px;
+  color: var(--vurgu);
+  text-shadow:
+    -2px -2px 0 #000,
+     2px -2px 0 #000,
+    -2px  2px 0 #000,
+     2px  2px 0 #000,
+     0    4px 12px #000,
+     0    0   20px #000;
+}
+
+h1 {
+  font-size: 3rem;
+  letter-spacing: 6px;
+  color: #ffffff;
+  text-shadow:
+    -2px -2px 0 #000,
+     2px -2px 0 #000,
+    -2px  2px 0 #000,
+     2px  2px 0 #000,
+     0    0  24px #000,
+     0    0  40px #000;
+}
+
+a { color: var(--vurgu); }
+
+/* ===== 2. ÜST MENÜ (NAVİGASYON) ===== */
+header {
+  background: rgba(0, 0, 0, 0.95);
+  border-bottom: 1px solid var(--cizgi);
+  position: sticky;   /* kaydırınca yukarıda kalır */
+  top: 0;
+  z-index: 10;
+}
+
+nav {
+  display: flex;               /* linkleri yan yana dizer */
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px;
+}
+
+nav a {
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  padding: 8px 18px;
+  border: 1px solid transparent;
+  color: var(--soluk);
+  transition: 0.2s;            /* geçiş animasyonu */
+}
+
+nav a:hover,
+nav a.aktif {                  /* aktif = o an bulunduğun sayfa */
+  color: var(--yazi);
+  border-color: var(--vurgu);
+  background: rgba(159, 180, 217, 0.1);
+}
+
+/* ===== ARKA PLAN RESMİ: tüm ekranı kaplar ===== */
+body { min-height: 100vh; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;             /* top, right, bottom, left = 0 (tüm ekran) */
+  background-image: url("img/sol.jpg");
+  background-size: cover;
+  background-position: center;
+  z-index: -1;          /* içeriğin arkasında kalır */
+  pointer-events: none;
+  opacity: 0.3;         /* yazılar rahat okunsun diye hafif saydam */
+}
+
+/* ===== 3. ANA İÇERİK ===== */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+}
+
+.hero {
+  text-align: center;
+  padding: 70px 20px;
+}
+.hero h1 {
+  font-size: 3.6rem;
+  letter-spacing: 6px;
+  margin-bottom: 10px;
+  color: #ffffff;
+  text-shadow:
+    -2px -2px 0 #000,
+     2px -2px 0 #000,
+    -2px  2px 0 #000,
+     2px  2px 0 #000,
+     0    0  24px #000,
+     0    0  40px #000;
+}
+.hero p  {
+  color: var(--yazi);
+  font-size: 1.15rem;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 0 8px #000;
+}
+
+.buton {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 30px;
+  border: 3px solid var(--vurgu);
+  border-radius: 0;
+  color: var(--yazi);
+  text-decoration: none;
+  letter-spacing: 2px;
+  background: transparent;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.buton:hover { background: var(--vurgu); color: var(--arka); }
+
+/* ===== 4. KARTLAR ===== */
+.kartlar {
+  display: grid;                                          /* ızgara düzeni */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* ekrana göre sütun sayısı */
+  gap: 20px;
+}
+
+.kart {
+  background: var(--kart);
+  border: 5px solid #080a0e;   /* çok belirgin koyu kalın çerçeve */
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85);
+  border-radius: 0;                 /* keskin köşe */
+  padding: 20px 24px;
+}
+.kart h3 { margin-top: 0; }
+.kart ul { padding-left: 20px; }
+.kart img.ozellik-ikon {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 14px;
+}
+
+.secim-kart {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  text-decoration: none;
+  color: var(--yazi);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.secim-kart p { color: var(--soluk); flex: 1; }
+.secim-kart .git-yazi {
+  color: var(--vurgu);
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+.secim-kart:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 20px rgba(159, 180, 217, 0.35);
+  background: #363c4a;
+}
+
+.not {
+  border-left: 3px solid var(--vurgu);
+  padding: 8px 16px;
+  color: var(--soluk);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ===== 5. CHARM SAYFASI (OYUN ENVANTERİ DÜZENİ) ===== */
+.envanter {
+  display: flex;
+  flex-direction: column;   /* üstte ızgara, altta detay paneli */
+  gap: 24px;
+  background: rgba(44, 49, 60, 0.92);
+  border: 5px solid #080a0e;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85);
+  padding: 24px;
+}
+
+.envanter-ust {
+  border-bottom: 2px solid var(--cizgi);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.envanter-ust h2 { margin: 0; font-size: 1.1rem; }
+
+.notch-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--soluk);
+}
+.notch-yuvalar {
+  display: inline-flex;
+  gap: 6px;
+}
+.notch-tas {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--vurgu);
+  display: inline-block;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+/* Seçili charmın notch sayısına göre taşları doldur */
+.envanter:has(.panel[data-notch="1"]:target) .notch-tas:nth-child(-n+1),
+.envanter:has(.panel[data-notch="2"]:target) .notch-tas:nth-child(-n+2),
+.envanter:has(.panel[data-notch="3"]:target) .notch-tas:nth-child(-n+3),
+.envanter:has(.panel[data-notch="4"]:target) .notch-tas:nth-child(-n+4),
+.envanter:has(.panel[data-notch="5"]:target) .notch-tas:nth-child(-n+5) {
+  background: var(--vurgu);
+  box-shadow: 0 0 8px rgba(159, 180, 217, 0.7);
+}
+
+/* Charm menüsü: oyundaki gibi 10 sütunlu ızgara */
+.charm-menu {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 20px 10px;
+  padding: 10px 0;
+}
+
+.charm {
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  border: none;
+}
+
+.charm .ikon {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: 0.15s;
+}
+.charm .ikon img { width: 92%; height: 92%; object-fit: contain; }
+
+.charm:hover .ikon,
+.charm:focus .ikon {
+  border-color: var(--vurgu);
+  transform: scale(1.15);
+  box-shadow: 0 0 12px rgba(159, 180, 217, 0.7);
+}
+
+/* Alttaki detay kutusu: tüm paneller gizli, sadece #id ile eşleşen görünür (:target) */
+.detay {
+  background: #232730;
+  border: 3px solid var(--cizgi);
+  padding: 26px;
+  min-height: 260px;
+}
+
+.panel { display: none; text-align: center; scroll-margin-top: 525px; }
+.panel:target { display: block; }
+
+.detay:has(.panel:target) .varsayilan { display: none; }
+.varsayilan { color: var(--soluk); text-align: center; padding-top: 95px; }
+
+.panel img.buyuk-ikon {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  margin: 10px auto;
+  display: block;
+}
+.panel h2 { margin: 0 0 6px; font-size: 1.3rem; }
+.panel .bilgi { color: var(--vurgu); font-size: 0.9rem; margin-bottom: 14px; }
+.panel p { text-align: left; font-size: 0.95rem; }
+
+@media (max-width: 900px) {
+  .envanter { grid-template-columns: 1fr; }
+  .charm-menu { grid-template-columns: repeat(5, 1fr); }
+  .detay { position: static; min-height: 200px; }
+}
+
+/* ===== 6. FORM ===== */
+form {
+  background: var(--kart);
+  border: 5px solid #080a0e;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85);
+  border-radius: 0;
+  padding: 24px;
+  width: 100%;
+  margin: 0;
+}
+label { display: block; margin: 14px 0 4px; }
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  background: #0e1220;
+  border: 3px solid var(--cizgi);
+  border-radius: 0;
+  color: var(--yazi);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--vurgu);
+}
+.secenek label { display: inline; margin-left: 4px; }
+
+/* ===== 7. ALT BİLGİ ===== */
+footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--soluk);
+  border-top: 1px solid var(--cizgi);
+  font-size: 0.85rem;
+}
+
+/* ===== 8. MOBİL UYUM ===== */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2rem; }
+}
