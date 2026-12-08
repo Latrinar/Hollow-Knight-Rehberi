@@ -1,6 +1,6 @@
 # Hollow Knight Rehberi
 
-Hollow Knight oyununun temel mekaniklerini, büyülerini, hareket yeteneklerini ve charmlarını anlatan çok sayfalı bir hayran sitesi.
+Hollow Knight oyununun temel mekaniklerini, büyülerini, hareket yeteneklerini ve charmlarını anlatan çok sayfalı bir site.
 
 **Hazırlayan:** Muhammet Arda Eroğlu  
 **Öğrenci Numarası:** 26120205039
